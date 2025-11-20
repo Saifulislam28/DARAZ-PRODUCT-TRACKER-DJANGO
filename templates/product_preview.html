@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Confirmation</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            font-family: 'Poppins', sans-serif;
+        }
+        .content-area {
+            height: calc(100vh - 64px);
+            margin-top: 64px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-red-100/50 flex flex-col antialiased">
+
+    <header class="fixed top-0 left-0 w-full bg-red-700 text-white shadow-xl z-20">
+        <div class="flex justify-between items-center px-6 sm:px-10 h-16">
+            <div class="text-xl font-extrabold tracking-wider">PRICE TRACKER</div>
+
+            <div class="flex items-center space-x-4">
+                <span class="text-sm font-medium hidden sm:block">Welcome, {{ request.user.username }}</span>
+                <a href="{% url 'user_logout' %}" 
+                   class="bg-white text-red-700 px-4 py-1.5 rounded-lg font-bold text-sm hover:bg-red-100 transition duration-150 shadow-md">
+                    Log Out
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="content-area flex items-center justify-center p-4">
+        <div class="bg-white p-6 sm:p-10 rounded-3xl shadow-[0_20px_50px_-10px_rgba(0,0,0,0.2)] max-w-xl w-full">
+
+            <h2 class="text-3xl font-extrabold text-red-700 text-center mb-2">
+                Confirm Your Product 🚀
+            </h2>
+
+            <p class="text-center text-gray-500 mb-8 font-medium">
+                Please confirm the details below before starting tracking.
+            </p>
+
+            <div class="mb-8 border-b pb-6 border-red-100">
+                <p class="text-lg font-bold text-gray-800 mb-1">Product URL:</p>
+                <p class="text-blue-600 underline break-words text-sm mb-4">
+                    <a href="{{ details.url }}" target="_blank">{{ details.url }}</a>
+                </p>
+
+                <p class="text-lg font-bold text-gray-800 mb-1">Current Price:</p>
+                <p class="text-3xl font-extrabold text-red-600">
+                    {{ details.price }}
+                </p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <input type="hidden" name="product_url" value="{{ details.url }}">
+                <input type="hidden" name="current_price" value="{{ details.price }}">
+
+                <button type="submit"
+                        class="w-full bg-red-700 hover:bg-red-800 text-white font-extrabold py-4 rounded-xl text-xl 
+                               transition duration-300 shadow-xl shadow-red-500/60 uppercase tracking-widest active:scale-[0.98]">
+                    Start Tracking
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="w-full bg-gray-200 p-2 text-center text-xs text-gray-600">
+        &copy; 2025 Price Tracker. All rights reserved.
+    </footer>
+
+</body>
+</html>
